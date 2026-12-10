@@ -1,0 +1,669 @@
+% ============================================================
+%  深圳大学实验报告 · Project 3 个人博客（Django）
+%  模板来源：ChaoFan996/Experiment-Report-Template-SZU
+%  编译方式：XeLaTeX（Overleaf 里请在 Menu -> Compiler 选择 XeLaTeX）
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Overleaf 自带 Noto CJK；本机没有时退回宋体，保证两边都能编译
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont{Noto Serif CJK SC}}
+  {\setCJKmainfont[AutoFakeBold=1.2]{SimSun}}
+\IfFontExistsTF{Noto Sans Mono CJK SC}
+  {\setCJKmonofont{Noto Sans Mono CJK SC}}
+  {\setCJKmonofont{SimSun}}
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small, labelsep=quad}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\lstlistingname}{代码}
+\setlength{\parskip}{0.35em}
+
+% 代码块样式（xeCJK-listings 会自动处理代码里的中文）
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color[rgb]{0.10,0.27,0.55}\bfseries,
+  commentstyle=\color[rgb]{0.32,0.42,0.32}\itshape,
+  stringstyle=\color[rgb]{0.62,0.24,0.14},
+  numbers=left,
+  numberstyle=\tiny\color[rgb]{0.55,0.55,0.55},
+  numbersep=9pt,
+  frame=single,
+  rulecolor=\color[rgb]{0.82,0.82,0.82},
+  backgroundcolor=\color[rgb]{0.985,0.98,0.97},
+  breaklines=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  upquote=true,
+  aboveskip=10pt,
+  belowskip=10pt,
+}
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+\fancyhf{}
+\fancyhead[L]{\small 深圳大学实验报告}
+\fancyhead[R]{\small Project 3 · 个人博客}
+\fancyfoot[C]{\small \thepage}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深\hspace{0.55em}圳\hspace{0.55em}大\hspace{0.55em}学\hspace{0.55em}实\hspace{0.55em}验\hspace{0.9em}报\hspace{0.55em}告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python 程序设计}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{个人博客（Project 3）}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{刘志锋}}
+    \hspace{0.5cm}
+    \textbf{学号}
+    \underline{\makebox[3.4cm][c]{2025681047}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 10 日}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+
+\section{Objectives：实验目标}
+
+本次实验要交出的东西是一个可以真正跑起来的个人博客网站。按照要求，它需要满足三件事：
+任何人打开首页都能读到作者介绍和全部文章；登录之后的作者可以发表新文章；而一篇文章只有
+它的作者本人能修改。具体目标如下。
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.2em]
+  \item 用 Django 创建项目 \texttt{Blog} 和应用 \texttt{blogs}，把每篇文章建模为一条
+        \texttt{BlogPost} 记录（标题、正文、发布时间、作者），并做数据库迁移。
+  \item 做出首页与文章详情页：首页介绍作者并按日期列出全部文章，详情页展示全文；
+        两者都不需要登录。
+  \item 用两个独立表单分别完成“发表”和“编辑”。发表时把作者设为当前登录用户；
+        编辑时载入原有标题与正文，保存后更新同一条记录。
+  \item 用 Django 自带的认证与后台完成账号、文章录入；再用两个账号和一个未登录的浏览器
+        验证四条访问规则：游客可读、游客不能写、作者可改自己的文章、他人不能改。
+  \item 用单元测试和真实浏览器截图留下可复查的证据，并整理成这份报告。
+\end{enumerate}
+
+% ============================================================
+\section{Overview：页面流与数据模型}
+
+\subsection{整站页面流}
+
+网站一共四个面向访客的页面：首页、文章详情、写作页、编辑页，另外还有登录页和 Django 后台。
+它们之间的跳转关系就是本项目的“页面流”，如图~\ref{fig:flow} 所示。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      box/.style={draw, rounded corners=2pt, fill=white, align=center,
+                  text width=3.6cm, minimum height=0.95cm, inner sep=2pt},
+      gate/.style={draw, rounded corners=2pt, fill=black!8, align=center,
+                   text width=3.6cm, minimum height=0.95cm, inner sep=2pt},
+      arrow/.style={-{Stealth[length=2mm]}, semithick, black!70},
+      lbl/.style={font=\scriptsize, text=black!65, inner sep=1pt, fill=white},
+    ]
+    % 第一行：读（不需要登录）
+    \node[box] (guest)  at (0,0)    {游客};
+    \node[box] (home)   at (6.0,0)  {首页};
+    \node[box] (detail) at (12.1,0) {文章详情};
+    \draw[arrow] (guest) -- node[lbl, above]{打开} (home);
+    \draw[arrow] (home) -- node[lbl, above]{点标题} (detail);
+
+    % 第二行：未登录想写（被拦到登录页）
+    \node[box] (anon)  at (0,-1.85)    {未登录访客};
+    \node[gate] (login) at (6.0,-1.85)  {登录页};
+    \node[box] (new)   at (12.1,-1.85) {写作页};
+    \draw[arrow] (anon) -- node[lbl, above]{写 / 编辑} (login);
+    \draw[arrow] (login) -- node[lbl, above]{登录成功} (new);
+
+    % 第三行：作者本人改自己的文章
+    \node[box] (author) at (0,-3.7)    {作者 zhifeng};
+    \node[gate] (edit1) at (6.0,-3.7)  {编辑页};
+    \node[box] (ok)     at (12.1,-3.7) {详情页已更新};
+    \draw[arrow] (author) -- node[lbl, above]{点“编辑”} (edit1);
+    \draw[arrow] (edit1) -- node[lbl, above]{校验通过后保存} (ok);
+
+    % 第四行：其他账号改别人的文章
+    \node[box] (other) at (0,-5.55)    {其他账号 kai};
+    \node[gate] (edit2) at (6.0,-5.55)  {同一编辑页};
+    \node[box] (deny)  at (12.1,-5.55) {403 拒绝页};
+    \draw[arrow] (other) -- node[lbl, above]{手敲 URL} (edit2);
+    \draw[arrow] (edit2) -- node[lbl, above]{owner 不符} (deny);
+  \end{tikzpicture}
+  \caption{页面流：读文章对所有人开放，写和改都要登录，改别人的文章被 403 拦下}
+  \label{fig:flow}
+\end{figure}
+
+把这些跳转落成 URL 之后，路由表只有四行（登录相关交给 Django 自带的
+\texttt{django.contrib.auth.urls}）：
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={blogs/urls.py 的全部路由}, label={lst:urls}]
+app_name = "blogs"
+
+urlpatterns = [
+    path("", views.index, name="index"),
+    path("post/<int:post_id>/", views.post_detail, name="post_detail"),
+    path("post/new/", views.new_post, name="new_post"),
+    path("post/<int:post_id>/edit/", views.edit_post, name="edit_post"),
+]
+\end{lstlisting}
+\end{minipage}
+
+\subsection{数据模型}
+
+一篇文章就是数据库里的一条记录。四个字段分别回答“叫什么、写了什么、什么时候写的、
+是谁写的”这四个问题，其中 \texttt{owner} 是指向 \texttt{User} 的外键，它同时也是权限判断的
+唯一依据。
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}llp{7.6cm}@{}}
+    \toprule
+    字段 & 类型 & 含义 \\
+    \midrule
+    \texttt{title} & \texttt{CharField(200)} & 文章标题，也是后台列表与页面标题使用的主键信息 \\
+    \texttt{text} & \texttt{TextField} & 正文全文，详情页用 \texttt{linebreaks} 过滤器保留分段 \\
+    \texttt{date\_added} & \texttt{DateTimeField} & 发布时间，默认取创建时刻，首页按它倒序排列 \\
+    \texttt{owner} & \texttt{ForeignKey(User)} & 作者；发表时由视图写入，编辑时用来判断“是不是你的文章” \\
+    \bottomrule
+  \end{tabular}
+  \caption{BlogPost 的字段设计}
+  \label{tab:model}
+\end{table}
+
+模型里另外两处细节值得说明：\texttt{Meta.ordering = ["-date\_added"]} 让“最新在前”成为
+默认行为，视图里就不用每次再写排序；\texttt{date\_added} 用的是
+\texttt{default=timezone.now} 而不是 \texttt{auto\_now\_add}，这样在后台补录旧文章时
+还能手动改时间，便于演示“按日期排列”。模型还提供了 \texttt{get\_absolute\_url()} 与
+\texttt{summary} 两个小工具，前者让 \texttt{redirect(post)} 能直接跳到详情页，后者给首页
+列表生成一段不超过 110 字左右的摘要。
+
+% ============================================================
+\section{Implementations：关键实现}
+
+\subsection{项目结构}
+
+代码按 Django 的惯例分成“项目配置”和“应用”两层，报告、截图脚本等辅助材料放在项目外层，
+不参与运行。
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={仓库目录结构（省略 migrations 与 \_\_pycache\_\_）}, label={lst:tree}]
+blog-project/
+  manage.py
+  requirements.txt          Django>=5.2,<6.0
+  README.md                 本地运行说明
+  Blog/                     项目配置
+    settings.py             应用注册、模板、时区、作者信息
+    urls.py                 admin / accounts / blogs 三组路由
+  blogs/                    博客应用
+    models.py               BlogPost
+    forms.py                BlogPostForm（只暴露 title、text）
+    views.py                index / post_detail / new_post / edit_post
+    urls.py                 四条路由
+    admin.py                后台注册与列表字段
+    tests.py                5 个访问规则测试
+    context_processors.py   把作者信息注入所有模板
+    templates/blogs/        base / index / post_detail / post_form / forbidden
+    static/blogs/style.css  手写样式，无外部依赖
+  report/                   本报告的 LaTeX 源码与插图
+\end{lstlisting}
+\end{minipage}
+
+\subsection{模型与表单}
+
+模型的核心部分如下。可以看到 \texttt{owner} 用 \texttt{settings.AUTH\_USER\_MODEL} 指向
+用户表，而不是硬编码 \texttt{User}，这样以后换成自定义用户模型也不用改这里。
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={blogs/models.py 节选}, label={lst:model}]
+class BlogPost(models.Model):
+    title = models.CharField("标题", max_length=200)
+    text = models.TextField("正文")
+    date_added = models.DateTimeField("发布时间", default=timezone.now)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="作者",
+        on_delete=models.CASCADE,
+        related_name="blog_posts",
+    )
+
+    class Meta:
+        ordering = ["-date_added"]
+
+    def get_absolute_url(self):
+        return reverse("blogs:post_detail", kwargs={"post_id": self.pk})
+\end{lstlisting}
+\end{minipage}
+
+表单只暴露 \texttt{title} 和 \texttt{text} 两个字段。这是有意的：作者和发布时间都不交给
+浏览器填写，否则用户只要改一个隐藏字段就能把文章署到别人名下。
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={blogs/forms.py 节选}, label={lst:form}]
+class BlogPostForm(forms.ModelForm):
+    class Meta:
+        model = BlogPost
+        fields = ["title", "text"]
+        widgets = {
+            "title": forms.TextInput(attrs={"class": "field-input"}),
+            "text": forms.Textarea(attrs={"rows": 14, "class": "field-input"}),
+        }
+\end{lstlisting}
+\end{minipage}
+
+\subsection{视图与权限}
+
+四个视图对应四次访问，权限规则集中在后两个视图里。
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={blogs/views.py 节选：发表与编辑}, label={lst:views}]
+@login_required
+def new_post(request):
+    if request.method == "POST":
+        form = BlogPostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.owner = request.user      # 作者由服务端决定
+            post.save()
+            return redirect(post)
+    ...
+    return render(request, "blogs/post_form.html", context)
+
+
+@login_required
+def edit_post(request, post_id):
+    post = get_object_or_404(BlogPost, pk=post_id)
+
+    if post.owner_id != request.user.id:   # 不是作者本人
+        return render(request, "blogs/forbidden.html",
+                      {"post": post}, status=403)
+
+    if request.method == "POST":
+        form = BlogPostForm(request.POST, instance=post)   # 原记录
+        if form.is_valid():
+            form.save()                    # 更新同一条，不新建
+            return redirect(post)
+    ...
+\end{lstlisting}
+\end{minipage}
+
+这段代码里有三个关键点。
+
+第一，\texttt{@login\_required} 把未登录的访问者挡在门外，并自动带上
+\texttt{?next=\ldots}，登录后能回到原来想去的页面。
+
+第二，\texttt{post.owner = request.user} 是“作者只能是自己”这条规则的落点。表单里根本没有
+\texttt{owner} 这个字段，视图又在保存前覆盖一次，所以无论请求体里塞了什么，作者都只会是当前
+登录用户。
+
+第三，\texttt{edit\_post} 在渲染表单和保存数据之前都先比较 \texttt{owner\_id}，不等就直接
+返回 403。比较用的是 \texttt{owner\_id} 而不是 \texttt{owner}，可以省掉一次用户对象的查询。
+
+模板层也做了同样的事：详情页只在
+\texttt{user.is\_authenticated and user == post.owner} 时才显示“编辑这篇文章”按钮。不过
+按钮只是界面提示，真正的把关仍在视图里——直接手敲编辑页的 URL 依然会被拦下，这正是截图
+\ref{fig:forbidden} 要证明的一点。
+
+\subsection{模板与样式}
+
+模板采用一层继承：\texttt{base.html} 负责导航、页脚与样式表引用，其余页面只填
+\texttt{content} 块。导航栏会根据登录状态切换“写文章 / 用户名 / 退出”或“登录”。这里有一个
+Django 5 的细节：内置的 \texttt{LogoutView} 只接受 POST，所以退出按钮写成了一个带
+\texttt{csrf\_token} 的小表单，而不是一个 \texttt{<a>} 链接。
+
+样式全部写在 \texttt{static/blogs/style.css} 里，没有引入任何 CDN 或前端框架。一是断网也能
+正常显示，二是评审打开截图时不会被外部资源打断。首页用“日期 + 标题 + 摘要 + 阅读全文”的
+档案式列表呈现文章，详情页则限制正文宽度在 660px 左右，保证长段落可读。
+
+\subsection{后台与测试}
+
+\texttt{admin.py} 注册 \texttt{BlogPost} 并指定列表字段为标题、作者、发布时间，同时开启按
+作者和时间的筛选与标题正文的搜索。两篇初始文章就是在后台录入的（图~\ref{fig:admin}）。
+
+测试用 Django 自带的 \texttt{TestCase}，五个用例正好覆盖作业要求的四条规则，外加一条
+“发表时 owner 是否被正确写入”。
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python, caption={blogs/tests.py 中的两条越权与归属测试}, label={lst:tests}]
+def test_author_can_create_a_post_and_owns_it(self):
+    self.client.force_login(self.author)
+    self.client.post(reverse("blogs:new_post"),
+                     {"title": "新文章", "text": "正文内容"})
+    self.assertEqual(BlogPost.objects.get(title="新文章").owner, self.author)
+
+def test_other_user_cannot_edit_someone_elses_post(self):
+    self.client.force_login(self.other)
+    response = self.client.post(
+        reverse("blogs:edit_post", args=[self.post.pk]),
+        {"title": "被篡改的标题", "text": "被篡改的正文"},
+    )
+    self.assertEqual(response.status_code, 403)
+    self.post.refresh_from_db()
+    self.assertEqual(self.post.title, "第一篇测试文章")
+\end{lstlisting}
+\end{minipage}
+
+\pagebreak
+\subsection{如何复现}
+
+环境只有一项依赖：Python 3.12 + Django 5.2（见 \texttt{requirements.txt}），数据库用
+SQLite，首次运行需要迁移建表。几条命令即可从零到首页可访问：
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={从空仓库到本地跑通的四步}, label={lst:run}]
+python -m venv .venv
+.venv\Scripts\activate              # macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt     # 只装 Django
+python manage.py migrate            # 建表
+python manage.py seed_demo          # 可选：zhifeng / kai 两个账号 + 两篇文章
+python manage.py runserver          # http://127.0.0.1:8000/
+\end{lstlisting}
+\end{minipage}
+
+不跑 \texttt{seed\_demo} 也可以：执行 \texttt{createsuperuser} 建自己的账号，再按 3.5 节
+的方式在 admin 里录入文章、在“用户”里新建第二个账号，效果与本报告截图一致。
+验证命令是 \texttt{python manage.py test blogs}，应输出 \texttt{OK}。
+
+% ============================================================
+\section{Results：运行结果}
+
+\subsection{后台录入与公开阅读}
+
+图~\ref{fig:admin} 是登录后台后看到的文章列表：两篇文章都属于 zhifeng，发布时间分别是
+12 月 4 日和 12 月 9 日。图~\ref{fig:homepage} 是同一时刻未登录访客看到的首页——同样的两篇
+文章按时间倒序排列，页面上还有作者介绍和“公开阅读，无需登录”的说明。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{fig-admin.png}
+  \caption{Django 后台的文章列表：两篇初始文章由 zhifeng 录入}
+  \label{fig:admin}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\linewidth]{fig-homepage.png}
+  \caption{首页（未登录）：作者介绍 + 按日期倒序的全部文章}
+  \label{fig:homepage}
+\end{figure}
+
+点开标题即可读到全文，图~\ref{fig:detail} 是未登录状态下打开的详情页。页面右上角只有
+“登录”，没有“编辑”，说明访客既读得到内容，也没有任何修改入口。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig-detail.png}
+  \caption{文章详情页（未登录）：全文可读，无编辑入口}
+  \label{fig:detail}
+\end{figure}
+
+\subsection{登录、发表与编辑}
+
+访客点击“写文章”或直接访问 \texttt{/post/new/}，会被重定向到登录页
+（图~\ref{fig:login}），登录成功后回到原来的页面。图~\ref{fig:newpost} 是登录后的写作页。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig-login.png}
+  \caption{登录页；未登录访问写/编辑页会先跳到这里}
+  \label{fig:login}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\linewidth]{fig-new-post.png}
+  \caption{写作页：标题与正文两个字段，发布后作者自动记为当前用户}
+  \label{fig:newpost}
+\end{figure}
+
+作者点“编辑这篇文章”时，表单会带上原来的标题与正文（图~\ref{fig:editform}）。这次演示把标题
+改成“用 Django 搭起第一版博客（已更新）”并在正文末尾补了一段，保存后回到详情页
+（图~\ref{fig:afteredit}），首页也跟着变了（图~\ref{fig:homepageafter}）。三次截图连起来说明
+“编辑保存的是同一条记录，并且刷新后仍然存在”。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\linewidth]{fig-edit-form.png}
+  \caption{编辑页：载入原有标题与正文}
+  \label{fig:editform}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig-after-edit.png}
+  \caption{保存后的详情页：标题已更新，正文末尾多了一段}
+  \label{fig:afteredit}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\linewidth]{fig-homepage-after.png}
+  \caption{同一时刻的首页：列表里的标题同步成修改后的样子}
+  \label{fig:homepageafter}
+\end{figure}
+
+\subsection{他人修改被拒绝}
+
+换一个账号 kai 登录，直接访问 zhifeng 那篇文章的编辑地址
+\texttt{/post/<id>/edit/}，得到的是图~\ref{fig:forbidden} 的 403 页面：页面明确写出文章作者是
+zhifeng、当前账号是 kai，只允许作者本人修改。此时数据库里的文章没有被改动。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{fig-forbidden.png}
+  \caption{kai 试图编辑 zhifeng 的文章：被 403 拦下}
+  \label{fig:forbidden}
+\end{figure}
+
+\subsection{四条规则与测试结果}
+
+把上面四组操作与作业给定的期望逐条对照，结果如表~\ref{tab:rules}。自动化测试的输出附在
+表后的代码块里，五个用例全部通过。
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}p{2.9cm}p{6.0cm}p{5.3cm}@{}}
+    \toprule
+    身份 & 操作 & 实际结果 \\
+    \midrule
+    游客 & 打开首页、读一篇文章 & 200，全部文章与全文都能读 \\
+    游客 & 打开写作页或编辑页 & 302 跳转登录页，带回跳地址 \\
+    zhifeng（作者） & 发表文章、修改自己的标题 & 保存成功，详情页与首页同步更新 \\
+    kai（他人） & 打开 zhifeng 文章的编辑页 & 403“这篇不是你的文章”，数据未变 \\
+    \bottomrule
+  \end{tabular}
+  \caption{访问规则与实测结果对照}
+  \label{tab:rules}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={运行 \texttt{python manage.py test blogs} 的输出（节选）}, label={lst:testout}]
+test_author_can_create_a_post_and_owns_it ... ok
+test_author_can_edit_own_post ... ok
+test_guest_can_read_homepage_and_post ... ok
+test_guest_is_sent_to_login_to_post ... ok
+test_other_user_cannot_edit_someone_elses_post ... ok
+----------------------------------------------------------------------
+Ran 5 tests in 0.715s
+OK
+\end{lstlisting}
+\end{minipage}
+
+% ============================================================
+\section{Discussion：讨论}
+
+\subsection{为什么把权限判断放在视图里}
+
+最初我先在模板里做了“只有作者才显示编辑按钮”，看起来好像已经安全了。但只要手敲
+\texttt{/post/<id>/edit/} 就能绕过按钮，这说明隐藏入口不等于限制访问。最终的实现是两层：
+模板负责“不给入口”，视图负责“拒绝请求”，而后者才是真正的安全边界。作业里“编辑视图要在
+处理表单之前核对当前用户”的要求，本质上就是在强调这一点。
+
+\subsection{403 还是 404}
+
+他人的文章被拒绝修改时，我选择返回 403 并写清楚原因，而不是伪装成 404。这样在演示时一眼
+能看出“规则生效了”，也符合作业“the change is refused”的表述。如果这是一个真实上线的
+站点，我可能会把 403 换成 404，避免暴露“这个 id 确实存在一篇文章”这一信息；这是安全性和
+可解释性之间的一个取舍，值得在以后的项目里想清楚。
+
+\subsection{踩过的坑}
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.2em]
+  \item \textbf{退出登录没有反应。} Django 5 的 \texttt{LogoutView} 只接受 POST，最初写成
+        \texttt{<a>} 链接时一直报 405。改成带 \texttt{csrf\_token} 的表单后正常，这也顺带
+        修掉了 CSRF 风险。
+  \item \textbf{登录后回到哪里。} \texttt{@login\_required} 会带 \texttt{?next=}，但模板里
+        如果忘了把 \texttt{next} 传给登录表单，登录后就会掉回首页。把 \texttt{next} 放进隐藏
+        字段即可。
+  \item \textbf{后台录入的时间都一样。} 一开始 \texttt{date\_added} 用
+        \texttt{auto\_now\_add}，两篇文章的时间完全相同，“按日期排序”就看不出效果。改成
+        \texttt{default=timezone.now} 后可以在后台手动设定发布时间，演示更直观。
+  \item \textbf{静态样式不生效。} 样式放在 \texttt{blogs/\allowbreak static/\allowbreak blogs/}
+        下，开发时靠 \texttt{django.contrib.\allowbreak staticfiles} 提供；一开始误把 CSS 放到
+        项目根的 \texttt{static/} 又在 \texttt{STATICFILES\_DIRS} 里声明，结果目录不存在导致
+        告警，改为走应用的 \texttt{static} 目录后消除。
+\end{enumerate}
+
+\subsection{还可以怎么改}
+
+目前的版本刻意保持简单，只做了作业要求的四个页面。如果继续往下做，我会按这个顺序补：
+分页（每页 5 篇，首页底部加页码）、按月归档（\texttt{TruncMonth} 聚合出一个侧栏）、
+Markdown 正文（用 \texttt{markdown} 库渲染，同时注意转义用户输入）、文章封面图
+（\texttt{ImageField} 配合 \texttt{MEDIA\_ROOT}），最后是把 \texttt{DEBUG} 关掉、配置
+\texttt{ALLOWED\_HOSTS} 与 \texttt{collectstatic}，用 gunicorn + nginx 部署到一台小服务器上。
+另外，\texttt{owner} 现在用的是 \texttt{on\_delete=CASCADE}，删用户会连文章一起删；真实场景
+里更合适的是 \texttt{PROTECT} 或者保留文章但把作者置空。
+
+\subsection{个人贡献说明}
+
+本项目由本人独立完成：需求分析、数据建模、视图与权限、模板样式、后台配置、测试与全部截图
+均由本人编写和录制。代码结构与运行方式见第 3 节和 \texttt{README.md}。
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页
+% ============================================================
+
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+
+\end{document}
