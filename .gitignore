@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.deps/
+.env
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+
+# 本地工具
+.tmp/
+wheels/
+shots/
+*.log
+
+# LaTeX 中间文件（main.pdf 要提交，其余不提交）
+report/*.aux
+report/*.out
+report/*.toc
+report/*.lof
+report/*.synctex.gz

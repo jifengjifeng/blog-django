@@ -1,0 +1,467 @@
+/* ===========================================================
+   Project 3 · 个人博客样式
+   单文件手写 CSS，不依赖任何 CDN，断网也能正常显示。
+   =========================================================== */
+
+:root {
+  --paper: #faf8f3;
+  --paper-raised: #ffffff;
+  --ink: #1e2124;
+  --muted: #6d6760;
+  --faint: #9a938a;
+  --line: #e4ded3;
+  --accent: #9c4221;
+  --accent-soft: #f3e6de;
+  --wrap: 760px;
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ----------------------------- 顶部导航 ----------------------------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 248, 243, 0.92);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.link-button:hover {
+  color: var(--accent);
+}
+
+.nav-user {
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+.inline-form {
+  margin: 0;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ------------------------------ 首页头部 ---------------------------- */
+
+.hero {
+  padding: 76px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: 0.01em;
+}
+
+.hero-headline {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.hero-bio {
+  margin: 0;
+  max-width: 560px;
+  color: #43403b;
+  font-size: 0.97rem;
+}
+
+.hero-meta {
+  margin: 26px 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+/* ------------------------------ 文章列表 ---------------------------- */
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 54px 0 4px;
+  font-weight: 600;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 28px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-date {
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  color: var(--faint);
+}
+
+.entry-day {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.entry-month {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+
+.entry-title {
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  line-height: 1.45;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.entry-title a:hover {
+  color: var(--accent);
+}
+
+.entry-summary {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.entry-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--faint);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entry-more {
+  color: var(--accent);
+}
+
+.dot {
+  color: var(--line);
+}
+
+.empty {
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+/* ------------------------------ 文章详情 ---------------------------- */
+
+.post {
+  padding: 54px 0 40px;
+  max-width: 660px;
+}
+
+.back-link {
+  font-size: 0.84rem;
+  color: var(--faint);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.post-header {
+  margin: 26px 0 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-title {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.post-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--faint);
+  display: flex;
+  gap: 8px;
+}
+
+.post-body {
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: #2b2f33;
+}
+
+.post-body p {
+  margin: 0 0 1.3em;
+}
+
+.post-actions {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------- 按钮 ------------------------------ */
+
+.button,
+.button-ghost {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.button {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.button:hover {
+  background: #82341a;
+  border-color: #82341a;
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.button-ghost:hover {
+  color: var(--ink);
+  border-color: var(--faint);
+}
+
+/* ------------------------- 表单 / 写作页 ---------------------------- */
+
+.composer,
+.login {
+  padding: 62px 0 70px;
+  max-width: 660px;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin: 0 0 34px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.field {
+  margin-bottom: 22px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.field-input,
+.post-form input[type="text"],
+.post-form input[type="password"],
+.post-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-input:focus,
+.post-form input:focus,
+.post-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 300px;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin: 8px 0 0;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* --------------------------- 403 / 登录 ---------------------------- */
+
+.notice {
+  padding: 90px 0 100px;
+  max-width: 560px;
+}
+
+.notice-code {
+  font-family: var(--serif);
+  font-size: 3.4rem;
+  color: var(--accent);
+  margin: 0 0 8px;
+  line-height: 1;
+}
+
+.notice-text {
+  color: var(--muted);
+  margin: 14px 0 30px;
+}
+
+.notice-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.login-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 10px;
+}
+
+/* ------------------------------- 页脚 ------------------------------ */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 60px;
+  padding: 26px 0;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 48px 0 36px;
+  }
+  .hero-name {
+    font-size: 2rem;
+  }
+  .entry {
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+  }
+  .post-title {
+    font-size: 1.6rem;
+  }
+  .wrap {
+    padding: 0 20px;
+  }
+}

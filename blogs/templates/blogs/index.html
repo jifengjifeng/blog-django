@@ -1,0 +1,39 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ author.name }} 的博客{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="avatar">{{ author.name|slice:":1" }}</div>
+  <h1 class="hero-name">{{ author.name }}</h1>
+  <p class="hero-headline">{{ author.headline }}</p>
+  <p class="hero-bio">{{ author.bio }}</p>
+  <p class="hero-meta">{{ post_count }} 篇文章 · 公开阅读，无需登录</p>
+</section>
+
+<section class="archive">
+  <h2 class="section-title">全部文章</h2>
+
+  {% for post in posts %}
+    <article class="entry">
+      <div class="entry-date">
+        <span class="entry-day">{{ post.date_added|date:"d" }}</span>
+        <span class="entry-month">{{ post.date_added|date:"Y.n" }}</span>
+      </div>
+      <div class="entry-body">
+        <h3 class="entry-title">
+          <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </h3>
+        <p class="entry-summary">{{ post.summary }}</p>
+        <p class="entry-meta">
+          <span>{{ post.owner.username }}</span>
+          <span class="dot">·</span>
+          <a class="entry-more" href="{{ post.get_absolute_url }}">阅读全文 →</a>
+        </p>
+      </div>
+    </article>
+  {% empty %}
+    <p class="empty">还没有文章。登录后在 Django 后台或“写文章”页面发布第一篇吧。</p>
+  {% endfor %}
+</section>
+{% endblock %}

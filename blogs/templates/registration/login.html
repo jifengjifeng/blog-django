@@ -1,0 +1,32 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}登录 · {{ author.name }}{% endblock %}
+
+{% block content %}
+<section class="login">
+  <p class="login-eyebrow">作者入口</p>
+  <h1 class="page-title">登录后继续写</h1>
+  <p class="page-subtitle">浏览文章不需要登录；发表和修改文章需要。</p>
+
+  {% if form.errors %}
+    <p class="field-error">用户名或密码不对，再试一次。</p>
+  {% endif %}
+
+  <form method="post" class="post-form" action="{% url 'login' %}">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">用户名</label>
+      {{ form.username }}
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">密码</label>
+      {{ form.password }}
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="form-actions">
+      <button type="submit" class="button">登录</button>
+      <a class="button-ghost" href="{% url 'blogs:index' %}">先逛逛</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}修改被拒绝 · {{ author.name }}{% endblock %}
+
+{% block content %}
+<section class="notice">
+  <p class="notice-code">403</p>
+  <h1 class="page-title">这篇不是你的文章</h1>
+  <p class="notice-text">
+    《{{ post.title }}》的作者是 <strong>{{ post.owner.username }}</strong>，
+    当前登录账号是 <strong>{{ user.username }}</strong>，
+    只有作者本人可以修改这篇文章。
+  </p>
+  <p class="notice-actions">
+    <a class="button" href="{{ post.get_absolute_url }}">回去读这篇文章</a>
+    <a class="button-ghost" href="{% url 'blogs:index' %}">返回首页</a>
+  </p>
+</section>
+{% endblock %}

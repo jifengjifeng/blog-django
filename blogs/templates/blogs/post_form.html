@@ -1,0 +1,43 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ page_title }} · {{ author.name }}{% endblock %}
+
+{% block content %}
+<section class="composer">
+  <h1 class="page-title">{{ page_title }}</h1>
+  {% if post %}
+    <p class="page-subtitle">正在编辑《{{ post.title }}》</p>
+  {% else %}
+    <p class="page-subtitle">发布后会立刻出现在首页，所有访客都能读到。</p>
+  {% endif %}
+
+  <form method="post" class="post-form" novalidate>
+    {% csrf_token %}
+
+    <div class="field">
+      <label for="{{ form.title.id_for_label }}">标题</label>
+      {{ form.title }}
+      {% for error in form.title.errors %}
+        <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.text.id_for_label }}">正文</label>
+      {{ form.text }}
+      {% for error in form.text.errors %}
+        <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button">{{ submit_label }}</button>
+      {% if post %}
+        <a class="button-ghost" href="{{ post.get_absolute_url }}">取消</a>
+      {% else %}
+        <a class="button-ghost" href="{% url 'blogs:index' %}">取消</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}
